@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-01
 - **Priority:** High
-- **Status:** Planned
+- **Status:** Validated
 - **Dependencies:** TICKET-IT01-001
 
 ## Objective
@@ -19,11 +19,11 @@ Agree on a transparent hypothetical portfolio suitable for the available data an
 
 ## Acceptance criteria
 
-- [ ] Selected symbols, asset names, currencies and initial weights are listed; weights sum to 100% within a documented tolerance.
-- [ ] The analysis period, base currency, starting value, rebalancing frequency and weight timing are explicit.
-- [ ] Assumptions about transaction costs, taxes, distributions and short positions are documented.
-- [ ] The diagnostic supports the proposed universe and any data gaps or risks are recorded.
-- [ ] Approval or outstanding decisions are recorded; a proposal is not presented as approved.
+- [x] Selected symbols, asset names, currencies and initial weights are listed; weights sum to 100% within a documented tolerance.
+- [x] The analysis period, base currency, starting value, rebalancing frequency and weight timing are explicit.
+- [x] Assumptions about transaction costs, taxes, distributions and short positions are documented.
+- [x] The diagnostic supports the proposed universe and any data gaps or risks are recorded.
+- [x] Approval or outstanding decisions are recorded; a proposal is not presented as approved.
 
 ## Planned validation
 
@@ -32,11 +32,11 @@ Agree on a transparent hypothetical portfolio suitable for the available data an
 
 ## Expected deliverables
 
-- Portfolio proposal and decision record, with approved choices and date recorded during execution.
+- [Portfolio proposal and decision record](../validation/IT-01_portfolio_proposal.md), including approved choices and decision date.
 
 ## Validation result
 
-Not yet executed.
+Validated on December 14, 2026. The project owner explicitly approved the summarized portfolio and conventions in the project conversation. The [decision record](../validation/IT-01_portfolio_proposal.md) documents the 60% and 40% weights, their 100% total and tolerance; the period, currency, initial value, rebalancing and timing; and the assumptions and residual risks. The [source assessment](../validation/IT-01_data_assessment.md) supports the chosen assets and records limitations; the input SHA-256 was rechecked on December 14 and matched the assessed snapshot. IT01-003 must still define the alignment and missing-data rules before portfolio calculations.
 
 ## Risks
 

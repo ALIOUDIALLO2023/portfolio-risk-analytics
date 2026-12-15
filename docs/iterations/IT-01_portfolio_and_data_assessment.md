@@ -46,7 +46,7 @@ The Project 1 asset configuration and source documentation are additional inputs
 | Ticket | Objective | Depends on | Status |
 |---|---|---|---|
 | [TICKET-IT01-001](../tickets/TICKET-IT01-001.md) | Assess source data and coverage | Project 1 data | Validated |
-| [TICKET-IT01-002](../tickets/TICKET-IT01-002.md) | Define and approve the reference portfolio | TICKET-IT01-001 | Planned |
+| [TICKET-IT01-002](../tickets/TICKET-IT01-002.md) | Define and approve the reference portfolio | TICKET-IT01-001 | Validated |
 | [TICKET-IT01-003](../tickets/TICKET-IT01-003.md) | Define data alignment and missing-data rules | TICKET-IT01-001, TICKET-IT01-002 | Planned |
 | [TICKET-IT01-004](../tickets/TICKET-IT01-004.md) | Validate and close IT-01 | TICKET-IT01-001 to TICKET-IT01-003 | Planned |
 
