@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-01
 - **Priority:** High
-- **Status:** Planned
+- **Status:** Validated
 - **Dependencies:** TICKET-IT01-001, TICKET-IT01-002
 
 ## Objective
@@ -19,11 +19,11 @@ Define testable data-selection and alignment rules for the approved portfolio be
 
 ## Acceptance criteria
 
-- [ ] The selected date, calendar and missing-data rules are documented and approved.
-- [ ] The rules avoid combining returns representing incompatible intervals without an explicit, justified method.
-- [ ] Initial observations, missing dates and invalid data have observable handling and reporting requirements.
-- [ ] Examples illustrate the expected behavior for aligned dates, a missing trading date and a missing first return.
-- [ ] The IT-02 handoff states which tests and calculations must implement the rules.
+- [x] The selected date, calendar and missing-data rules are documented and approved.
+- [x] The rules avoid combining returns representing incompatible intervals without an explicit, justified method.
+- [x] Initial observations, missing dates and invalid data have observable handling and reporting requirements.
+- [x] Examples illustrate the expected behavior for aligned dates, a missing trading date and a missing first return.
+- [x] The IT-02 handoff states which tests and calculations must implement the rules.
 
 ## Planned validation
 
@@ -32,11 +32,11 @@ Define testable data-selection and alignment rules for the approved portfolio be
 
 ## Expected deliverables
 
-- Documented alignment decision and examples, with location recorded during execution.
+- [Alignment and missing-data decision](../validation/IT-01_alignment_proposal.md), including examples, alternatives and the IT-02 handoff.
 
 ## Validation result
 
-Not yet executed.
+Validated on December 14, 2026. The project owner explicitly approved the written proposal in the project conversation. The [decision](../validation/IT-01_alignment_proposal.md) documents UTC dates, selection, missing data and interval rules, reporting, synthetic examples, alternatives and IT-02 test requirements. The examples were checked arithmetically and compared with the source assessment; the assessed date sets match, but shared missing sessions cannot be detected from those date sets alone. No implementation or portfolio calculations on project data were performed; IT-02 remains subject to IT-01 validation.
 
 ## Risks
 

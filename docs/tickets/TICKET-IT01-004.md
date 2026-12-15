@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-01
 - **Priority:** High
-- **Status:** Planned
+- **Status:** Validated
 - **Dependencies:** TICKET-IT01-001, TICKET-IT01-002, TICKET-IT01-003
 
 ## Objective
@@ -18,11 +18,11 @@ Review the evidence, document outstanding risks and decide whether the project i
 
 ## Acceptance criteria
 
-- [ ] `docs/validation/IT-01_validation.md` records each criterion, outcome and evidence.
-- [ ] Diagnostic commands, results and any relevant test outcomes are recorded accurately.
-- [ ] The portfolio and alignment decisions are approved, or the iteration remains open or blocked.
-- [ ] Residual risks and the IT-02 handoff are documented.
-- [ ] Ticket and iteration statuses reflect the actual review decision; no unverified work is marked validated.
+- [x] `docs/validation/IT-01_validation.md` records each criterion, outcome and evidence.
+- [x] Diagnostic commands, results and any relevant test outcomes are recorded accurately.
+- [x] The portfolio and alignment decisions are approved, or the iteration remains open or blocked.
+- [x] Residual risks and the IT-02 handoff are documented.
+- [x] Ticket and iteration statuses reflect the actual review decision; no unverified work is marked validated.
 
 ## Planned validation
 
@@ -31,11 +31,11 @@ Review the evidence, document outstanding risks and decide whether the project i
 
 ## Expected deliverables
 
-- `docs/validation/IT-01_validation.md`.
+- [IT-01 validation and handoff report](../validation/IT-01_validation.md), with the owner's closure decision.
 
 ## Validation result
 
-Not yet executed.
+Validated on December 14, 2026. The owner explicitly approved closing IT-01 and accepted the summarized residual limitations for the educational scope. The [validation report](../validation/IT-01_validation.md) traces iteration criteria to evidence and records the remaining risks and IT-02 handoff. No IT-02 calculations or implementation tests have been performed.
 
 ## Risks
 

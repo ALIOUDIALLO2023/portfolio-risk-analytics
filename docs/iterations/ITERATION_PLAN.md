@@ -27,13 +27,13 @@ The [source data assessment](../validation/IT-01_data_assessment.md), validated 
 - one missing `simple_return` per asset, each on its first observation;
 - different end dates: December 7 for CAD assets and December 4 for the two USD assets.
 
-These observations describe the identified local file and do not guarantee the quality of all data. The assessment documents differences between asset calendars and return intervals; portfolio selection and alignment rules remain to be approved before calculating portfolio returns.
+These observations describe the identified local file and do not guarantee the quality of all data. The assessment documents differences between asset calendars and return intervals; the portfolio and alignment rules were subsequently approved in IT-01.
 
 ## 4. Overall plan
 
 | ID | Objective | Main deliverable | Exit criterion | Dependencies | Status |
 |---|---|---|---|---|---|
-| IT-01 | Define the portfolio and assess data quality | Diagnostic and reference portfolio conventions | Universe, usable data, and handling rules approved | Project 1 data | In progress |
+| IT-01 | Define the portfolio and assess data quality | Diagnostic and reference portfolio conventions | Universe, usable data, and handling rules approved | Project 1 data | Validated |
 | IT-02 | Build the reference portfolio | Daily return and simulated value series | Calculations and rebalancing verified against known cases | IT-01 | Planned |
 | IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | Planned |
 | IT-04 | Estimate loss risk | Historical and simulation-based VaR | Estimates reproducible, tested, and accompanied by their limitations | IT-02 | Planned |
@@ -58,10 +58,10 @@ Dependencies identify the deliverables required to validate each iteration. Prep
 - Decide on the rebalancing convention and rules for incomplete data; distinguish these rules from observed results.
 
 **Exit criteria:**
-- [ ] The portfolio, its weights, and their sum are documented and approved.
-- [ ] Coverage and anomalies for the selected assets are measured, with diagnostic evidence.
-- [ ] Data selection and alignment rules are explicit; no implicit filling is used.
-- [ ] Limitations and residual risks are recorded.
+- [x] The portfolio, its weights, and their sum are documented and approved.
+- [x] Coverage and anomalies for the selected assets are measured, with diagnostic evidence.
+- [x] Data selection and alignment rules are explicit; no implicit filling is used.
+- [x] Limitations and residual risks are recorded.
 
 ### IT-02 - Portfolio returns and value
 

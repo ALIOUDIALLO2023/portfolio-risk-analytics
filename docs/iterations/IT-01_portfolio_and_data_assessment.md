@@ -1,10 +1,10 @@
 # IT-01 - Portfolio definition and data assessment
 
-- **Status:** In progress
+- **Status:** Validated
 - **Target duration:** To be agreed
 - **Objective:** Define a hypothetical reference portfolio and assess whether Project 1 data supports its analysis.
 - **Start date:** Not recorded; the source assessment was validated on December 11, 2026
-- **End date:** Not set
+- **End date:** December 14, 2026
 - **Prerequisite:** Locally available Project 1 processed data and access to its documentation.
 
 ## Business objective
@@ -46,17 +46,17 @@ The Project 1 asset configuration and source documentation are additional inputs
 | Ticket | Objective | Depends on | Status |
 |---|---|---|---|
 | [TICKET-IT01-001](../tickets/TICKET-IT01-001.md) | Assess source data and coverage | Project 1 data | Validated |
-| [TICKET-IT01-002](../tickets/TICKET-IT01-002.md) | Define and approve the reference portfolio | TICKET-IT01-001 | Planned |
-| [TICKET-IT01-003](../tickets/TICKET-IT01-003.md) | Define data alignment and missing-data rules | TICKET-IT01-001, TICKET-IT01-002 | Planned |
-| [TICKET-IT01-004](../tickets/TICKET-IT01-004.md) | Validate and close IT-01 | TICKET-IT01-001 to TICKET-IT01-003 | Planned |
+| [TICKET-IT01-002](../tickets/TICKET-IT01-002.md) | Define and approve the reference portfolio | TICKET-IT01-001 | Validated |
+| [TICKET-IT01-003](../tickets/TICKET-IT01-003.md) | Define data alignment and missing-data rules | TICKET-IT01-001, TICKET-IT01-002 | Validated |
+| [TICKET-IT01-004](../tickets/TICKET-IT01-004.md) | Validate and close IT-01 | TICKET-IT01-001 to TICKET-IT01-003 | Validated |
 
 ## Acceptance criteria
 
-- [ ] The portfolio, its weights and their sum are documented and approved.
-- [ ] Coverage and anomalies for the chosen assets are measured, with diagnostic evidence.
-- [ ] Selection and alignment rules are explicit, with no implicit filling.
-- [ ] Price and return conventions, limitations and residual risks are documented.
-- [ ] Tickets are completed and the validation report links each criterion to its evidence.
+- [x] The portfolio, its weights and their sum are documented and approved.
+- [x] Coverage and anomalies for the chosen assets are measured, with diagnostic evidence.
+- [x] Selection and alignment rules are explicit, with no implicit filling.
+- [x] Price and return conventions, limitations and residual risks are documented.
+- [x] Tickets are completed and the validation report links each criterion to its evidence.
 
 ## Risks and dependencies
 
@@ -68,4 +68,4 @@ The Project 1 asset configuration and source documentation are additional inputs
 
 ## Validation and handoff
 
-Record results in `docs/validation/IT-01_validation.md` when work is performed. IT-02 may begin once the portfolio and data-handling decisions are approved and the IT-01 exit criteria are met. Do not mark the iteration as validated based solely on a proposal or the preliminary diagnostic.
+The project owner approved IT-01 closure and accepted the summarized residual limitations on December 14, 2026. The [validation and handoff report](../validation/IT-01_validation.md) records the decision, evidence and remaining safeguards. IT-02 has not started; its tests and portfolio calculations remain to be implemented.
