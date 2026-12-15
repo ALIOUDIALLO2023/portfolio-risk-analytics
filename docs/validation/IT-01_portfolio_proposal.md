@@ -59,4 +59,4 @@ Prices are provider-adjusted and may be revised. The portfolio is exposed to equ
 | Rebalancing, timing and other assumptions | Approved as summarized in the conventions above |
 | Owner approval and date | Explicitly approved in the project conversation on December 14, 2026 |
 
-Approval applies to the reference portfolio and its stated conventions, not to an investment decision or to data-handling rules. IT01-003 has not been started.
+Approval applies to the reference portfolio and its stated conventions, not to an investment decision. The [alignment and missing-data decision](IT-01_alignment_proposal.md) was separately approved under IT01-003.
