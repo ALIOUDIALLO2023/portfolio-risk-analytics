@@ -36,7 +36,7 @@ Agree on a transparent hypothetical portfolio suitable for the available data an
 
 ## Validation result
 
-Validated on December 14, 2026. The project owner explicitly approved the summarized portfolio and conventions in the project conversation. The [decision record](../validation/IT-01_portfolio_proposal.md) documents the 60% and 40% weights, their 100% total and tolerance; the period, currency, initial value, rebalancing and timing; and the assumptions and residual risks. The [source assessment](../validation/IT-01_data_assessment.md) supports the chosen assets and records limitations; the input SHA-256 was rechecked on December 14 and matched the assessed snapshot. IT01-003 must still define the alignment and missing-data rules before portfolio calculations.
+Validated on December 14, 2026. The project owner explicitly approved the summarized portfolio and conventions in the project conversation. The [decision record](../validation/IT-01_portfolio_proposal.md) documents the 60% and 40% weights, their 100% total and tolerance; the period, currency, initial value, rebalancing and timing; and the assumptions and residual risks. The [source assessment](../validation/IT-01_data_assessment.md) supports the chosen assets and records limitations; the input SHA-256 was rechecked on December 14 and matched the assessed snapshot. The alignment and missing-data rules were subsequently approved in [IT01-003](TICKET-IT01-003.md).
 
 ## Risks
 
