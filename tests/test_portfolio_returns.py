@@ -108,6 +108,7 @@ def test_preserves_interval_boundaries_and_calendar_days():
     assert result.loc[1, "interval_start_date"] == pd.Timestamp("2024-01-05", tz="UTC")
     assert result.loc[1, "interval_end_date"] == pd.Timestamp("2024-01-08", tz="UTC")
     assert result.loc[1, "elapsed_calendar_days"] == 3
+    assert str(result["elapsed_calendar_days"].dtype) == "Int64"
 
 
 @pytest.mark.parametrize(

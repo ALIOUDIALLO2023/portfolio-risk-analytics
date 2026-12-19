@@ -181,4 +181,7 @@ def build_portfolio_returns(
         },
         columns=OUTPUT_COLUMNS,
     )
+    result["elapsed_calendar_days"] = pd.array(
+        intervals["elapsed_calendar_days"], dtype="Int64"
+    )
     return result.reset_index(drop=True)
