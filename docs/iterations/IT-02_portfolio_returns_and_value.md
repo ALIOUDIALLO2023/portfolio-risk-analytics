@@ -37,7 +37,7 @@ Turn the approved portfolio and data-handling specifications into a traceable se
 
 | Ticket | Objective | Depends on | Status |
 |---|---|---|---|
-| [TICKET-IT02-001](../tickets/TICKET-IT02-001.md) | Build and test aligned asset returns | IT-01 | In progress |
+| [TICKET-IT02-001](../tickets/TICKET-IT02-001.md) | Build and test aligned asset returns | IT-01 | Validated |
 | [TICKET-IT02-002](../tickets/TICKET-IT02-002.md) | Build and test rebalanced portfolio returns and values | TICKET-IT02-001 | Planned |
 | [TICKET-IT02-003](../tickets/TICKET-IT02-003.md) | Validate reproducibility, CI and IT-02 handoff | TICKET-IT02-001, TICKET-IT02-002 | Planned |
 

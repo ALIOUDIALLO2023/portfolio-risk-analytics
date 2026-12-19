@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-02
 - **Priority:** High
-- **Status:** In progress
+- **Status:** Validated
 - **Dependencies:** IT-01 validated and merged to `main`
 
 ## Objective
@@ -21,11 +21,11 @@ Implement a validated, testable transformation from the approved local price inp
 
 ## Acceptance criteria
 
-- [ ] The chosen module interface, dependency set and input/output columns follow documented repository and data facts.
-- [ ] Valid aligned prices produce asset returns from identical endpoint dates, with the first return absent rather than set to zero.
-- [ ] Invalid, duplicated, non-CAD, missing-boundary or misaligned selected observations fail visibly and identify the problem.
-- [ ] Tests cover the ticket's valid and invalid examples without reading or committing the Project 1 dataset.
-- [ ] Results preserve the interval endpoint dates and elapsed calendar days required by the approved specification.
+- [x] The chosen module interface, dependency set and input/output columns follow documented repository and data facts.
+- [x] Valid aligned prices produce asset returns from identical endpoint dates, with the first return absent rather than set to zero.
+- [x] Invalid, duplicated, non-CAD, missing-boundary or misaligned selected observations fail visibly and identify the problem.
+- [x] Tests cover the ticket's valid and invalid examples without reading or committing the Project 1 dataset.
+- [x] Results preserve the interval endpoint dates and elapsed calendar days required by the approved specification.
 
 ## Planned validation
 
@@ -40,7 +40,14 @@ Implement a validated, testable transformation from the approved local price inp
 
 ## Validation result
 
-Implementation has not yet started. The project currently has no tracked Python modules, test suite or Python dependency manifest in its Project 2 repository; inspect available Project 1 and editor tooling before introducing the smallest necessary setup.
+Validated on December 18, 2026.
+
+- Inspected the Project 1 Parquet schema and verified aware UTC timestamps, CAD currency, 1,741 selected observations per asset, matching bounds (January 2, 2020 through December 7, 2026), no duplicate selected dates and one missing source return on each first observation. The input SHA-256 was `418f0b61fd82967603d7158120dbdac6e8d416cc9e34f694e73c7c9796d906f1`.
+- Implemented `src/portfolio_risk/asset_returns.py`, which validates selected observations, converts aware timestamps to UTC date labels, requires exact date-set and boundary matches, recalculates returns from closes on identical endpoints, and records interval endpoints, elapsed days and input diagnostics.
+- Added a minimal Python project manifest using the already observed pandas/NumPy/pyarrow stack and pytest for tests. The project package was installed editable in the configured Python 3.12.5 environment; no additional package versions were needed.
+- The focused synthetic test suite passed: 15 tests. Pylance reported no diagnostics in the calculation module; the test file still has a `reportMissingImports` warning for `portfolio_risk.asset_returns` because the current combined workspace does not resolve this nested project's `src` import path. Runtime imports and tests succeeded from the configured environment.
+- Read-only integration against the identified local input returned 17,410 source rows, 3,482 selected output rows and 3,480 calculated asset returns. It reported 13,928 unrelated-symbol rows excluded, zero selected rows outside the requested period, 1,741 observations per asset, one missing source return per asset on January 2, 2020, and no non-finite source returns. Interval lengths were 1 day (2,742 intervals), 2 days (12), 3 days (618), 4 days (98) and 5 days (10).
+- The integration output was inspected in memory only; neither the source dataset nor any generated market-data output was added to the repository.
 
 ## Risks
 
