@@ -21,3 +21,4 @@ Work is organized into iterations, with tickets and validation evidence, buildin
 
 - [Iteration plan](docs/iterations/ITERATION_PLAN.md)
 - [IT-01: portfolio definition and data assessment](docs/iterations/IT-01_portfolio_and_data_assessment.md)
+- [IT-02: portfolio returns and simulated value](docs/iterations/IT-02_portfolio_returns_and_value.md)
