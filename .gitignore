@@ -5,6 +5,10 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Local market-derived outputs
+data/processed/
 
 # Local environment variables and credentials
 .env
