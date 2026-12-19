@@ -49,7 +49,7 @@ Implemented after TICKET-IT02-001 and TICKET-IT02-002.
 - Added `.github/workflows/tests.yml` for Python 3.12 synthetic tests on relevant pushes and pull requests. The workflow has read-only repository permissions and contains no local-data fetch, access or upload step.
 - The local source hash matched the previously assessed snapshot before and after the read-only integration. Validation selected 1,741 observations for each asset, excluded 13,928 unrelated-symbol rows and zero out-of-period rows, and produced a local 1,741-row output with 1,740 portfolio returns.
 - `python -m pytest -q` passed all 33 tests under the configured Python 3.12.5 environment. The output Parquet was read back to verify its schema and row count; the output path was confirmed Git-ignored. A write to a non-ignored repository folder was rejected.
-- Hosted GitHub Actions run [50516639119](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516639119) succeeded on commit `60ee8f0`. It installed the declared dependencies and passed the synthetic test suite. The workflow uses Node.js 24-compatible action releases.
+- Hosted GitHub Actions run [50516731477](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516731477) succeeded on commit `48c6bba`. It installed the declared dependencies and passed the synthetic test suite. The workflow uses Node.js 24-compatible action releases.
 
 ## Risks
 

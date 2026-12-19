@@ -90,8 +90,8 @@ not used to calculate asset or portfolio returns.
   the synthetic test suite on pushes to `main` and `iteration/**`, and pull requests targeting
   `main`. It has read-only repository permissions and does not fetch, require, cache, print or
   upload the local dataset or generated market output.
-- Hosted run [50516639119](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516639119)
-  succeeded on commit `60ee8f0`. It installed the project dependencies and passed the synthetic
+- Hosted run [50516731477](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516731477)
+  succeeded on commit `48c6bba`. It installed the project dependencies and passed the synthetic
   suite using the updated Node.js 24-compatible GitHub Actions.
 
 ## Limitations and IT-03 handoff
