@@ -1,6 +1,6 @@
 # IT-02 - Reproducibility and validation report
 
-- **Status:** Local integration and synthetic validation completed; hosted CI pending
+- **Status:** Validated locally and in hosted CI
 - **Purpose:** Validate the educational return/value pipeline, not provide investment advice
 
 ## Reproducibility
@@ -90,8 +90,9 @@ not used to calculate asset or portfolio returns.
   the synthetic test suite on pushes to `main` and `iteration/**`, and pull requests targeting
   `main`. It has read-only repository permissions and does not fetch, require, cache, print or
   upload the local dataset or generated market output.
-- Hosted CI has not yet been observed for this workflow; its result must be checked after the
-  workflow is pushed.
+- Hosted run [50516639119](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516639119)
+  succeeded on commit `60ee8f0`. It installed the project dependencies and passed the synthetic
+  suite using the updated Node.js 24-compatible GitHub Actions.
 
 ## Limitations and IT-03 handoff
 

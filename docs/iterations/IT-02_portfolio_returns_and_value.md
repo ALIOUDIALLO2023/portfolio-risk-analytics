@@ -1,6 +1,6 @@
 # IT-02 - Portfolio returns and simulated value
 
-- **Status:** In progress
+- **Status:** Validation complete; final iteration review pending
 - **Objective:** Build and verify a reproducible return and simulated value series for the IT-01 approved reference portfolio.
 - **Prerequisite:** IT-01 validated and merged to `main`.
 - **Scope:** XEQT.TO and ZAG.TO, CAD, January 2, 2020 through December 7, 2026 inclusive, under the approved IT-01 portfolio and alignment decisions.
@@ -38,17 +38,17 @@ Turn the approved portfolio and data-handling specifications into a traceable se
 | Ticket | Objective | Depends on | Status |
 |---|---|---|---|
 | [TICKET-IT02-001](../tickets/TICKET-IT02-001.md) | Build and test aligned asset returns | IT-01 | Validated |
-| [TICKET-IT02-002](../tickets/TICKET-IT02-002.md) | Build and test rebalanced portfolio returns and values | TICKET-IT02-001 | Implemented; Ask review complete |
-| [TICKET-IT02-003](../tickets/TICKET-IT02-003.md) | Validate reproducibility, CI and IT-02 handoff | TICKET-IT02-001, TICKET-IT02-002 | Implemented; hosted CI verification pending |
+| [TICKET-IT02-002](../tickets/TICKET-IT02-002.md) | Build and test rebalanced portfolio returns and values | TICKET-IT02-001 | Validated; Ask review complete |
+| [TICKET-IT02-003](../tickets/TICKET-IT02-003.md) | Validate reproducibility, CI and IT-02 handoff | TICKET-IT02-001, TICKET-IT02-002 | Validated |
 
 ## Iteration acceptance criteria
 
-- [ ] Aligned asset returns use the approved selected assets, date bounds and same consecutive endpoints.
-- [ ] Portfolio returns and simulated values follow the approved 60/40 daily rebalancing and initial-value conventions.
-- [ ] Synthetic tests verify formulas, timing, compounding, invalid inputs and fail-fast alignment behavior.
-- [ ] Integration results identify the actual input snapshot, period, observation counts and any exclusions or errors.
-- [ ] The output format, schema, generation instructions and limitations are documented and reproducible.
-- [ ] CI runs the data-independent automated tests without requiring or exposing the local Project 1 dataset.
+- [x] Aligned asset returns use the approved selected assets, date bounds and same consecutive endpoints.
+- [x] Portfolio returns and simulated values follow the approved 60/40 rebalancing and initial-value conventions.
+- [x] Synthetic tests verify formulas, timing, compounding, invalid inputs and fail-fast alignment behavior.
+- [x] Integration results identify the actual input snapshot, period, observation counts and any exclusions or errors.
+- [x] The output format, schema, generation instructions and limitations are documented and reproducible.
+- [x] CI runs the data-independent automated tests without requiring or exposing the local Project 1 dataset.
 
 ## Risks and dependencies
 
