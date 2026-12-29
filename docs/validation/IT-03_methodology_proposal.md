@@ -109,7 +109,7 @@ For a purely illustrative window of three equal-length returns, `[-1%, 0%, +1%]`
 - Independently verify the examples above and encode approved cases as tests in subsequent tickets.
 - Invalid, missing, non-finite, unordered, duplicate or insufficient inputs are handled explicitly rather than silently filled or discarded; the implemented behavior is documented in the individual tickets.
 - Discuss the candidate methods and intended outputs with the owner, record approvals and update the ticket scope before implementation.
-- Local results and implementation evidence are documented in their tickets; the owner reviewed the indicator results and accepted the methodology. Hosted CI evidence and the remaining IT-03 handoff are tracked in [TICKET-IT03-005](../tickets/TICKET-IT03-005.md).
+- Local results and implementation evidence are documented in their tickets; the owner reviewed the indicator results and accepted the methodology. Hosted CI evidence and the IT-03 handoff are documented in [TICKET-IT03-005](../tickets/TICKET-IT03-005.md).
 
 ## References for methodology review
 

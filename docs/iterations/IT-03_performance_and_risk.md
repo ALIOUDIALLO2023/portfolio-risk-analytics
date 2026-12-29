@@ -1,6 +1,6 @@
 # IT-03 - Performance and risk indicators
 
-- **Status:** In progress - owner review and hosted CI complete; handoff pending
+- **Status:** Validated - implementation merged and handoff documented
 - **Objective:** Explain and measure the historical performance and risk of the simulated reference portfolio.
 - **Prerequisite:** IT-02 validated and merged to `main`.
 - **Decision status:** Return, drawdown, monthly volatility, CORRA Sharpe and rolling-volatility conventions have been selected and implemented; the indicator tickets and overall methodology are validated.
@@ -49,16 +49,16 @@ These are local tickets and planning proposals, not existing GitHub issues. The 
 | [TICKET-IT03-003](../tickets/TICKET-IT03-003.md) | Implement and test monthly volatility | IT03-001 volatility decisions | Validated |
 | [TICKET-IT03-004](../tickets/TICKET-IT03-004.md) | Assess CORRA and implement the Sharpe ratio | IT03-001; approved CORRA conventions | Validated |
 | [TICKET-IT03-006](../tickets/TICKET-IT03-006.md) | Implement and test rolling monthly volatility | IT03-001; IT03-003; approved rolling-volatility conventions | Validated |
-| [TICKET-IT03-005](../tickets/TICKET-IT03-005.md) | Validate reproducibility, interpret results and prepare handoff | Applicable implementation tickets, including IT03-006 | In progress - handoff pending |
+| [TICKET-IT03-005](../tickets/TICKET-IT03-005.md) | Validate reproducibility, interpret results and prepare handoff | Applicable implementation tickets, including IT03-006 | Validated - handoff documented |
 
 ## Acceptance criteria
 
-- [ ] The owner has reviewed the indicators, methods, assumptions and scope; open decisions and any scope change are explicit.
-- [ ] Implemented measures follow approved formulas, periods, conventions and input validation, including the treatment of unequal intervals.
-- [ ] Sharpe is computed only with a documented, appropriate and available CAD risk-free source; any deferral changes the scope and exit criteria only with owner approval.
-- [ ] Independent synthetic examples and tests cover expected results and cases where measures are undefined or inputs invalid.
-- [ ] Local results identify their source snapshot and period, reconcile with the IT-02 series, and document reproduction and interpretation.
-- [ ] Data-independent tests run in CI without uploading, downloading or requiring the local market data; relevant limitations remain visible.
+- [x] The owner has reviewed the indicators, methods, assumptions and scope; open decisions and any scope change are explicit.
+- [x] Implemented measures follow approved formulas, periods, conventions and input validation, including the treatment of unequal intervals.
+- [x] Sharpe is computed only with a documented, appropriate and available CAD risk-free source; any deferral changes the scope and exit criteria only with owner approval.
+- [x] Independent synthetic examples and tests cover expected results and cases where measures are undefined or inputs invalid.
+- [x] Local results identify their source snapshot and period, reconcile with the IT-02 series, and document reproduction and interpretation.
+- [x] Data-independent tests run in CI without uploading, downloading or requiring the local market data; relevant limitations remain visible.
 
 ## Risks and interpretation
 

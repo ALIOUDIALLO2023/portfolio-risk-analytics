@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-03
 - **Priority:** High
-- **Status:** In progress - owner review and hosted CI recorded; final handoff pending
+- **Status:** Validated - handoff documented
 - **Dependencies:** Applicable IT03-001, IT03-002, IT03-003, IT03-004 and IT03-006 reviews
 
 ## Objective
@@ -53,7 +53,11 @@ nor investment advice.
 - Hosted [CI run 52442890704](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/52442890704)
   succeeded on IT-03 commit `bef7f507f66de4dc29b8bef17eb232f5c805e4a3`:
   **77 synthetic tests passed**. It did not use the local market data.
-  Final iteration handoff remains pending.
+- [PR #12](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/pull/12) merged
+  into `main` as `78871f0dd8e8c00dab108e78147c2032606a37e9`. The
+  [merge-commit CI run 52446218112](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/52446218112)
+  succeeded with **77 synthetic tests**. No Copilot code review was completed because
+  the review quota was insufficient; successful tests are not a substitute for review.
 
 ## Identified inputs
 
@@ -75,6 +79,15 @@ with `sqrt(12)` depends on scaling assumptions. Rolling windows overlap. The sim
 portfolio excludes transaction costs, spreads, slippage and taxes; the source can be revised.
 CORRA is used as an approved risk-free proxy, not a demonstrated investable realized return.
 
+## Handoff to IT-04
+
+IT-04 can reuse the IT-02 portfolio series while explicitly accounting for unequal observed
+intervals and the lack of independent exchange-calendar verification. Historical and
+simulation-based VaR methods, horizon, lookback, confidence levels, sign convention and
+simulation seed remain to be selected and tested. VaR is a model-dependent threshold,
+not a maximum possible loss, and does not describe the magnitude of losses beyond it.
+Keep local market data out of Git and use synthetic cases for automated tests.
+
 ## Acceptance criteria
 
 - [x] Owner reviews and resolves the remaining methodology and indicator ticket statuses.
@@ -82,4 +95,4 @@ CORRA is used as an approved risk-free proxy, not a demonstrated investable real
 - [x] Check current local results and interpretation against the individual tickets.
 - [x] Verify hosted CI on the actual IT-03 changes when they are submitted; do not require
       or upload local market data.
-- [ ] Record residual limitations and prepare the handoff before requesting iteration closure.
+- [x] Record residual limitations and prepare the handoff before requesting iteration closure.
