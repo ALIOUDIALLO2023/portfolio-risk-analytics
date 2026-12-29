@@ -1,6 +1,6 @@
 # IT-02 - Portfolio returns and simulated value
 
-- **Status:** Validation complete; final iteration review pending
+- **Status:** Validated and merged to `main` (PR #11, merge commit `5f3cf73`)
 - **Objective:** Build and verify a reproducible return and simulated value series for the IT-01 approved reference portfolio.
 - **Prerequisite:** IT-01 validated and merged to `main`.
 - **Scope:** XEQT.TO and ZAG.TO, CAD, January 2, 2020 through December 7, 2026 inclusive, under the approved IT-01 portfolio and alignment decisions.
@@ -60,4 +60,4 @@ Turn the approved portfolio and data-handling specifications into a traceable se
 
 ## Validation and handoff
 
-The [IT-01 validation report](../validation/IT-01_validation.md) is the authoritative handoff. Ticket-specific decisions, implementation evidence and validation results must be recorded before marking their criteria complete. Do not start IT-03 metrics until IT-02 calculations and output are validated.
+The [IT-02 validation report](../validation/IT-02_validation.md) records the implementation evidence, reproducibility and remaining limitations for the IT-03 handoff. The earlier [IT-01 validation report](../validation/IT-01_validation.md) remains authoritative for the portfolio and alignment decisions.

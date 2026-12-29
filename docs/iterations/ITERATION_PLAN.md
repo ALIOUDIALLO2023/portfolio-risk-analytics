@@ -34,8 +34,8 @@ These observations describe the identified local file and do not guarantee the q
 | ID | Objective | Main deliverable | Exit criterion | Dependencies | Status |
 |---|---|---|---|---|---|
 | IT-01 | Define the portfolio and assess data quality | Diagnostic and reference portfolio conventions | Universe, usable data, and handling rules approved | Project 1 data | Validated |
-| IT-02 | Build the reference portfolio | Daily return and simulated value series | Calculations and rebalancing verified against known cases | IT-01 | In progress |
-| IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | Planned |
+| IT-02 | Build the reference portfolio | Return and simulated value series at observed valuations | Calculations and rebalancing verified against known cases | IT-01 | Validated |
+| IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | In progress - hosted CI and handoff pending |
 | IT-04 | Estimate loss risk | Historical and simulation-based VaR | Estimates reproducible, tested, and accompanied by their limitations | IT-02 | Planned |
 | IT-05 | Analyze exposures and stress scenarios | Exposure analyses and stress tests | Assumptions and results traceable; unavailable data disclosed | IT-01, IT-02 | Planned |
 | IT-06 | Prepare the BI data model | Datasets and data dictionary for Power BI | Schemas and totals consistent with reference calculations | IT-02 to IT-05 | Planned |
@@ -65,17 +65,19 @@ Dependencies identify the deliverables required to validate each iteration. Prep
 
 ### IT-02 - Portfolio returns and value
 
-**Objective:** produce a daily reference series using the conventions approved in IT-01.
+**Objective:** produce a reference series at observed valuations using the conventions approved in IT-01.
 
 **Planned work:** prepare aligned returns, apply the selected weights and rebalancing rules, and calculate a simulated value from a documented initial value.
 
 **Detailed scope and tickets:** see [IT-02 portfolio returns and value](IT-02_portfolio_returns_and_value.md).
 
 **Exit criteria:**
-- [ ] Returns and cumulative value match manually calculated examples.
-- [ ] Tests cover invalid weights, missing values, and the selected rebalancing rule.
-- [ ] The period, observation count, and exclusions are traceable.
-- [ ] Result generation is documented and reproducible.
+- [x] Returns and cumulative value match manually calculated examples.
+- [x] Tests cover invalid weights, missing values, and the selected rebalancing rule.
+- [x] The period, observation count, and exclusions are traceable.
+- [x] Result generation is documented and reproducible.
+
+Evidence and limitations: [IT-02 validation report](../validation/IT-02_validation.md).
 
 ### IT-03 - Performance and risk indicators
 
@@ -83,11 +85,13 @@ Dependencies identify the deliverables required to validate each iteration. Prep
 
 **Planned work:** cumulative and annualized return, annualized volatility, drawdown and maximum drawdown, Sharpe ratio, and rolling volatility if selected.
 
+**Detailed preparation:** see [IT-03 performance and risk](IT-03_performance_and_risk.md). The owner has accepted the conventions and indicator results; hosted CI and final handoff remain pending.
+
 **Exit criteria:**
-- [ ] Formulas, periods, frequencies, and annualization conventions are documented.
-- [ ] The risk-free rate used for Sharpe is justified, particularly for its currency and horizon, and its availability is verified.
-- [ ] Tests cover simple series and cases where an indicator cannot be calculated.
-- [ ] Results are accompanied by their period and interpretative limitations.
+- [x] Formulas, periods, frequencies, and annualization conventions are documented.
+- [x] The risk-free rate used for Sharpe is justified, particularly for its currency and horizon, and its availability is verified.
+- [x] Tests cover simple series and cases where an indicator cannot be calculated.
+- [x] Results are accompanied by their period and interpretative limitations.
 
 ### IT-04 - Value at Risk
 

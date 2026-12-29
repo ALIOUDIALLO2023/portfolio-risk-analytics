@@ -68,4 +68,4 @@ The Project 1 asset configuration and source documentation are additional inputs
 
 ## Validation and handoff
 
-The project owner approved IT-01 closure and accepted the summarized residual limitations on December 14, 2026. The [validation and handoff report](../validation/IT-01_validation.md) records the decision, evidence and remaining safeguards. IT-02 has not started; its tests and portfolio calculations remain to be implemented.
+The project owner approved IT-01 closure and accepted the summarized residual limitations on December 14, 2026. The [validation and handoff report](../validation/IT-01_validation.md) records the decision, evidence and remaining safeguards. IT-02 was subsequently validated; see its [validation report](../validation/IT-02_validation.md).

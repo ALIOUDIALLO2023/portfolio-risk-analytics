@@ -22,6 +22,7 @@ Work is organized into iterations, with tickets and validation evidence, buildin
 - [Iteration plan](docs/iterations/ITERATION_PLAN.md)
 - [IT-01: portfolio definition and data assessment](docs/iterations/IT-01_portfolio_and_data_assessment.md)
 - [IT-02: portfolio returns and simulated value](docs/iterations/IT-02_portfolio_returns_and_value.md)
+- [IT-03: performance and risk indicators](docs/iterations/IT-03_performance_and_risk.md)
 
 ## IT-02 local output
 
@@ -42,3 +43,94 @@ generated market-derived output must not be committed. See the
 [IT-02 reproducibility and validation report](docs/validation/IT-02_validation.md) for the schema,
 source snapshot, results, and limitations. Hosted CI runs only the synthetic tests and does not
 access this local data.
+
+## IT-03 return and drawdown calculations
+
+The initial Python interface accepts the IT-02 output without modifying it:
+
+```python
+import pandas as pd
+
+from portfolio_risk.performance import calculate_performance
+
+portfolio = pd.read_parquet("data/processed/it02_portfolio_returns.parquet")
+result = calculate_performance(portfolio)
+print(result.total_return, result.annualized_return, result.maximum_drawdown)
+print(result.start_date, result.end_date, result.observation_count, result.short_history)
+print(result.drawdowns)
+```
+
+The approved monthly volatility direction can be calculated separately:
+
+```python
+from portfolio_risk.performance import calculate_monthly_volatility
+
+monthly = calculate_monthly_volatility(portfolio)
+print(monthly.monthly_return_count)
+print(monthly.monthly_volatility)
+print(monthly.annualized_volatility)
+print(monthly.monthly_returns)
+```
+
+The monthly implementation uses only fully covered months within the first and last observed
+UTC valuation dates, requires at least 12 monthly returns, rejects stale endpoints older than
+five calendar days and uses sample standard deviation times `sqrt(12)`. It does not infer missing
+prices or verify an independent exchange calendar.
+
+Rolling annualized volatility uses the same monthly returns in consecutive 12-month windows:
+
+```python
+from portfolio_risk.performance import calculate_rolling_volatility
+
+rolling = calculate_rolling_volatility(portfolio)
+print(rolling.monthly_return_count, rolling.window_months)
+print(rolling.annualized_rolling_volatility)
+```
+
+Only complete windows are returned. Each label is the first UTC day of the last month in that
+window, not the valuation date. Required missing months, stale endpoints and insufficient history
+raise an error. Overlapping windows are dependent, and `sqrt(12)` annualization is an
+approximation; see [TICKET-IT03-006](docs/tickets/TICKET-IT03-006.md) for limitations.
+
+CORRA-backed Sharpe results can be calculated separately when a daily CORRA data frame is
+available:
+
+```python
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from portfolio_risk.performance import calculate_sharpe_ratio
+
+snapshot = json.loads(
+    Path("data/processed/corra_avg_intwo_2020-2026.json").read_text(encoding="utf-8")
+)
+corra = pd.DataFrame(
+    {
+        "date": pd.to_datetime([row["d"] for row in snapshot["observations"]], utc=True),
+        "corra": [float(row["AVG.INTWO"]["v"]) for row in snapshot["observations"]],
+    }
+)
+sharpe = calculate_sharpe_ratio(portfolio, corra)
+print(sharpe.monthly_return_count)
+print(sharpe.excess_monthly_returns)
+print(sharpe.sharpe_ratio)
+```
+
+The implementation requires the CORRA columns `date` and `corra`, where `corra` is expressed as
+a percentage, and compounds each observation over the corresponding monthly interval using
+ACT/365 calendar days. The example reads the local Bank of Canada Valet JSON snapshot documented
+in [TICKET-IT03-004](docs/tickets/TICKET-IT03-004.md); the calculation does not download or publish
+external data. It rejects observed CORRA gaps longer than five calendar days. A missing
+publication date at the start of an interval may use the latest preceding rate through its next
+published observation; the code does not independently verify a Canadian bank-holiday calendar.
+A zero excess-return standard deviation produces `None` rather than a numeric Sharpe ratio.
+
+Returns and drawdowns are fractions: `-0.1` means a 10% loss. The annualized return is a
+compounded equivalent based on 365.25 calendar days per year; `short_history` flags periods
+shorter than 365 days. The function requires at least two strictly increasing UTC date labels
+at midnight and finite positive portfolio values; invalid input raises `ValueError`. It does not
+fill or sort observations. Drawdowns use observed peaks and do not capture unobserved lows.
+For financial interpretation and remaining IT-03 decisions, see the
+[methodology proposal](docs/validation/IT-03_methodology_proposal.md).

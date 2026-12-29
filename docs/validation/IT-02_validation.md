@@ -93,6 +93,9 @@ not used to calculate asset or portfolio returns.
 - Hosted run [50516731477](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50516731477)
   succeeded on commit `48c6bba`. It installed the project dependencies and passed the synthetic
   suite using the updated Node.js 24-compatible GitHub Actions.
+- After PR #11 was merged, the synthetic suite passed locally on merge commit `5f3cf73` (33 tests)
+  and the [merge-commit CI run 50528638937](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/50528638937)
+  succeeded. These checks do not imply that hosted CI accessed the local market data.
 
 ## Limitations and IT-03 handoff
 
@@ -104,7 +107,7 @@ not used to calculate asset or portfolio returns.
   spreads, slippage and investor taxes. Multi-day gaps remain multi-day return intervals.
 - The simulated result is educational and is not an investor's realized return or investment
   advice.
-- IT-03 may begin only after IT-02's calculations and output are reviewed. Before Sharpe ratio
+- IT-02's calculations and output have been reviewed. Before Sharpe ratio
   calculations, select and justify a CAD risk-free rate; the Project 1 US DGS10 yield is not
   automatically appropriate. Define annualization and interpret multi-day intervals explicitly.
 - No volatility, drawdown, Sharpe ratio, VaR or other risk metric was implemented in IT-02.
