@@ -1,6 +1,6 @@
 # IT-03 - Performance and risk indicators
 
-- **Status:** In progress - owner review complete; hosted CI and handoff pending
+- **Status:** In progress - owner review and hosted CI complete; handoff pending
 - **Objective:** Explain and measure the historical performance and risk of the simulated reference portfolio.
 - **Prerequisite:** IT-02 validated and merged to `main`.
 - **Decision status:** Return, drawdown, monthly volatility, CORRA Sharpe and rolling-volatility conventions have been selected and implemented; the indicator tickets and overall methodology are validated.
@@ -49,7 +49,7 @@ These are local tickets and planning proposals, not existing GitHub issues. The 
 | [TICKET-IT03-003](../tickets/TICKET-IT03-003.md) | Implement and test monthly volatility | IT03-001 volatility decisions | Validated |
 | [TICKET-IT03-004](../tickets/TICKET-IT03-004.md) | Assess CORRA and implement the Sharpe ratio | IT03-001; approved CORRA conventions | Validated |
 | [TICKET-IT03-006](../tickets/TICKET-IT03-006.md) | Implement and test rolling monthly volatility | IT03-001; IT03-003; approved rolling-volatility conventions | Validated |
-| [TICKET-IT03-005](../tickets/TICKET-IT03-005.md) | Validate reproducibility, interpret results and prepare handoff | Applicable implementation tickets, including IT03-006 | In progress - CI and handoff pending |
+| [TICKET-IT03-005](../tickets/TICKET-IT03-005.md) | Validate reproducibility, interpret results and prepare handoff | Applicable implementation tickets, including IT03-006 | In progress - handoff pending |
 
 ## Acceptance criteria
 

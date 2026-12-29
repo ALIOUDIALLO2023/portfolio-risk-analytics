@@ -35,7 +35,7 @@ These observations describe the identified local file and do not guarantee the q
 |---|---|---|---|---|---|
 | IT-01 | Define the portfolio and assess data quality | Diagnostic and reference portfolio conventions | Universe, usable data, and handling rules approved | Project 1 data | Validated |
 | IT-02 | Build the reference portfolio | Return and simulated value series at observed valuations | Calculations and rebalancing verified against known cases | IT-01 | Validated |
-| IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | In progress - hosted CI and handoff pending |
+| IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | In progress - handoff pending |
 | IT-04 | Estimate loss risk | Historical and simulation-based VaR | Estimates reproducible, tested, and accompanied by their limitations | IT-02 | Planned |
 | IT-05 | Analyze exposures and stress scenarios | Exposure analyses and stress tests | Assumptions and results traceable; unavailable data disclosed | IT-01, IT-02 | Planned |
 | IT-06 | Prepare the BI data model | Datasets and data dictionary for Power BI | Schemas and totals consistent with reference calculations | IT-02 to IT-05 | Planned |
@@ -85,7 +85,7 @@ Evidence and limitations: [IT-02 validation report](../validation/IT-02_validati
 
 **Planned work:** cumulative and annualized return, annualized volatility, drawdown and maximum drawdown, Sharpe ratio, and rolling volatility if selected.
 
-**Detailed preparation:** see [IT-03 performance and risk](IT-03_performance_and_risk.md). The owner has accepted the conventions and indicator results; hosted CI and final handoff remain pending.
+**Detailed preparation:** see [IT-03 performance and risk](IT-03_performance_and_risk.md). The owner has accepted the conventions and indicator results, and hosted CI has passed; final handoff remains pending.
 
 **Exit criteria:**
 - [x] Formulas, periods, frequencies, and annualization conventions are documented.

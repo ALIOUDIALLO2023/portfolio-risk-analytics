@@ -2,7 +2,7 @@
 
 - **Iteration:** IT-03
 - **Priority:** High
-- **Status:** In progress - owner review recorded; hosted CI and final handoff pending
+- **Status:** In progress - owner review and hosted CI recorded; final handoff pending
 - **Dependencies:** Applicable IT03-001, IT03-002, IT03-003, IT03-004 and IT03-006 reviews
 
 ## Objective
@@ -44,14 +44,16 @@ nor investment advice.
 - [IT03-001](TICKET-IT03-001.md): methodology and scope accepted in the owner's general
   IT-03 review on December 28, 2026.
 - On December 25, 2026, the full local test suite was rerun with the project Python
-  3.12 environment: `python -m pytest -q`, **77 passed in 10.04s**. Hosted CI for
-  the uncommitted IT-03 changes has not yet been verified.
+  3.12 environment: `python -m pytest -q`, **77 passed in 10.04s**.
 - On December 28, 2026, the full local suite was rerun with
   `python -m pytest -q -p no:cacheprovider`: **77 passed in 16.70s**. Both identified
   input fingerprints again matched the values below.
 - On December 28, 2026, the owner requested a general review and validation of IT-03.
-  The indicator results and methodology are accepted; final technical closure remains
-  pending hosted CI on the actual changes and completion of the handoff.
+  The indicator results and methodology are accepted.
+- Hosted [CI run 52442890704](https://github.com/ALIOUDIALLO2023/portfolio-risk-analytics/actions/runs/52442890704)
+  succeeded on IT-03 commit `bef7f507f66de4dc29b8bef17eb232f5c805e4a3`:
+  **77 synthetic tests passed**. It did not use the local market data.
+  Final iteration handoff remains pending.
 
 ## Identified inputs
 
@@ -78,6 +80,6 @@ CORRA is used as an approved risk-free proxy, not a demonstrated investable real
 - [x] Owner reviews and resolves the remaining methodology and indicator ticket statuses.
 - [x] Re-run the local tests and verify the identified input fingerprints for final handoff.
 - [x] Check current local results and interpretation against the individual tickets.
-- [ ] Verify hosted CI on the actual IT-03 changes when they are submitted; do not require
+- [x] Verify hosted CI on the actual IT-03 changes when they are submitted; do not require
       or upload local market data.
 - [ ] Record residual limitations and prepare the handoff before requesting iteration closure.
