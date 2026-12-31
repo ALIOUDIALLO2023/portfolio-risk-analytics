@@ -23,6 +23,7 @@ Work is organized into iterations, with tickets and validation evidence, buildin
 - [IT-01: portfolio definition and data assessment](docs/iterations/IT-01_portfolio_and_data_assessment.md)
 - [IT-02: portfolio returns and simulated value](docs/iterations/IT-02_portfolio_returns_and_value.md)
 - [IT-03: performance and risk indicators](docs/iterations/IT-03_performance_and_risk.md)
+- [IT-04: Value at Risk](docs/iterations/IT-04_value_at_risk.md)
 
 ## IT-02 local output
 
@@ -134,3 +135,25 @@ at midnight and finite positive portfolio values; invalid input raises `ValueErr
 fill or sort observations. Drawdowns use observed peaks and do not capture unobserved lows.
 For financial interpretation and remaining IT-03 decisions, see the
 [methodology proposal](docs/validation/IT-03_methodology_proposal.md).
+
+## IT-04 historical and simulation-based VaR
+
+Both Value at Risk methods use the fully covered monthly returns accepted by
+`calculate_monthly_volatility` (at least 12 returns; endpoints at most five calendar days
+before month-end). The defaults are 95% and 99% confidence. Results include a non-negative loss
+fraction and a CAD amount scaled by the final observed portfolio value:
+
+```python
+from portfolio_risk.var import calculate_historical_var, calculate_monte_carlo_var
+
+historical = calculate_historical_var(portfolio)
+simulation = calculate_monte_carlo_var(portfolio)  # 100,000 scenarios; seed 42
+for estimate in historical.estimates:
+    print(estimate.confidence_level, estimate.loss_fraction, estimate.loss_amount)
+```
+
+Historical VaR uses linearly interpolated simple-return quantiles. Monte Carlo VaR fits a normal
+distribution to monthly log returns, simulates one-month returns and converts them back to
+simple returns. A VaR of zero means the selected return quantile is a gain, not that risk is
+absent. These methods and their limitations are documented in the
+[IT-04 methodology and validation record](docs/iterations/IT-04_value_at_risk.md).
