@@ -24,6 +24,7 @@ Work is organized into iterations, with tickets and validation evidence, buildin
 - [IT-02: portfolio returns and simulated value](docs/iterations/IT-02_portfolio_returns_and_value.md)
 - [IT-03: performance and risk indicators](docs/iterations/IT-03_performance_and_risk.md)
 - [IT-04: Value at Risk](docs/iterations/IT-04_value_at_risk.md)
+- [IT-05: exposures and stress tests](docs/iterations/IT-05_exposures_and_stress.md)
 
 ## IT-02 local output
 
@@ -157,3 +158,30 @@ distribution to monthly log returns, simulates one-month returns and converts th
 simple returns. A VaR of zero means the selected return quantile is a gain, not that risk is
 absent. These methods and their limitations are documented in the
 [IT-04 methodology and validation record](docs/iterations/IT-04_value_at_risk.md).
+
+## IT-05 exposures and stress tests
+
+The supported top-level exposure summary reports the approved 60% XEQT.TO equity and 40%
+ZAG.TO fixed-income weights against the latest observed portfolio value. Detailed sectors,
+underlying currency exposures and interest-rate sensitivity are explicitly unavailable without
+reliable holdings or duration data. Hypothetical direct ETF return shocks can be applied without
+intra-scenario rebalancing:
+
+```python
+from portfolio_risk.stress import (
+    calculate_exposure_summary,
+    calculate_stress_scenario,
+)
+
+exposures = calculate_exposure_summary(portfolio)
+scenario = calculate_stress_scenario(
+    portfolio,
+    scenario_name="combined_down_20_5",
+    asset_shocks={"XEQT.TO": -0.20, "ZAG.TO": -0.05},
+)
+print(scenario.loss_fraction, scenario.loss_amount, scenario.stressed_value)
+```
+
+These are assumed one-period shocks, not forecasts or investment advice. Methodology, integration
+results, tests and limitations are recorded in the
+[IT-05 methodology and validation record](docs/iterations/IT-05_exposures_and_stress.md).
