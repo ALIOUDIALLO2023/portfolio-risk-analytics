@@ -37,7 +37,7 @@ These observations describe the identified local file and do not guarantee the q
 | IT-02 | Build the reference portfolio | Return and simulated value series at observed valuations | Calculations and rebalancing verified against known cases | IT-01 | Validated |
 | IT-03 | Measure performance and risk | Return, volatility, drawdown, and Sharpe indicators | Methods documented and results tested | IT-02 | Validated |
 | IT-04 | Estimate loss risk | Historical and simulation-based VaR | Estimates reproducible, tested, and accompanied by their limitations | IT-02 | Validated |
-| IT-05 | Analyze exposures and stress scenarios | Exposure analyses and stress tests | Assumptions and results traceable; unavailable data disclosed | IT-01, IT-02 | Planned |
+| IT-05 | Analyze exposures and stress scenarios | Exposure analyses and stress tests | Assumptions and results traceable; unavailable data disclosed | IT-01, IT-02 | Validated |
 | IT-06 | Prepare the BI data model | Datasets and data dictionary for Power BI | Schemas and totals consistent with reference calculations | IT-02 to IT-05 | Planned |
 | IT-07 | Build the Power BI dashboard | Interactive report and semantic model | Visuals and filters verified and figures reconciled with references | IT-06 | Planned |
 | IT-08 | Strengthen and present the project | Documentation, final validation, and demonstration | Reproducible workflow and documented residual limitations | IT-01 to IT-07 | Planned |
